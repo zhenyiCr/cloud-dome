@@ -1,0 +1,18 @@
+server:
+  port: 9000
+spring:
+  application:
+    name: service-product
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8848
+      config:
+        import-check:
+          enabled: false
+    sentinel:
+      transport:
+        dashboard: localhost:8080 # sentinel 控制台
+      eager: true # 只要项目一启动自动连接 sentinel （默认false 懒加载 只有第一次访问控制台 才能显示信息）
+  mvc:
+    servlet:
+      path: /api

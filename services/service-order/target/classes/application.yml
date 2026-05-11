@@ -1,0 +1,47 @@
+server:
+  port: 8000
+spring:
+  profiles:
+    active: dev # 激活环境：dev/test/prod
+    include: feign
+  application:
+    name: service-order
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8848
+      config:
+        namespace: ${spring.profiles.active:public} # 命名空间=当前环境，默认public
+  mvc:
+    servlet:
+      path: /api
+logging:
+  level:
+    org.zhenyi.order.feign: debug
+
+# 多环境配置（--- 分割多文档块）
+---
+spring:
+  config:
+    import:
+      - nacos:common.properties?group=order # 组名为 order 下的 common.properties
+      - nacos:database.properties?group=order
+    activate:
+      on-profile: dev
+---
+spring:
+  config:
+    import:
+      - nacos:common.properties?group=order # 组名为 order 下的 common.properties
+      - nacos:database.properties?group=order
+      - nacos:haha.properties?group=order
+    activate:
+      on-profile: test
+---
+spring:
+  config:
+    import:
+      - nacos:common.properties?group=order # 组名为 order 下的 common.properties
+      - nacos:database.properties?group=order
+      - nacos:lala.properties?group=order
+    activate:
+      on-profile: prod

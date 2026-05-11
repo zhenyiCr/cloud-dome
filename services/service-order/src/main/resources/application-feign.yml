@@ -1,0 +1,23 @@
+spring:
+  cloud:
+    openfeign:
+      client:
+        config:
+          default: # 修改默认值
+            logger-level: full
+            connect-timeout: 1000
+            read-timeout: 2000
+          service-product: # 覆盖默认值 service-product为要请求调用的微服务名称
+                           # 只作用于这个微服务远程调用service-product的配置
+                           # service-product 实质上是 @FeignClient(value = "service-product") 这里的value的值
+            logger-level: full
+            connect-timeout: 3000
+            read-timeout: 5000
+    sentinel:
+      transport:
+        dashboard: localhost:8080 # sentinel 控制台
+      eager: true # 只要项目一启动自动连接 sentinel （默认false 懒加载 只有第一次访问控制台 才能显示信息）
+      web-context-unify: false # 关闭上下文统一
+feign:
+  sentinel:
+    enabled: true
